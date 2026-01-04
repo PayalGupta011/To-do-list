@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do List</title>
+
+    <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0d4d70;
+    }
+
+    .todo{
+      background: #fff;
+      padding: 20px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .input-box{
+      display: flex;
+      gap: 5px;
+    }
+
+    input{
+      flex: 1;
+      padding: 8px;
+    }
+
+    button{
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    ul{
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    li{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      background: #eee;
+      margin-bottom: 8px;
+      border-radius: 5px;
+    }
+
+    li.completed{
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .delete{
+      background: red;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    button{
+      background-color: rgb(0, 0, 0);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+  </head>
+  <body>
+
+    <div class="todo">
+      <h2>To do List</h2>
+
+      <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Add your task">
+        <button id="addBtn">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+    const input = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const taskList = document.getElementById('taskList');
+
+    addBtn.addEventListener('click', function(){
+
+      if(input.value === ""){
+        alert("Please enter a task");
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.innerText = input.value;
+
+     
+      li.addEventListener('click', function(){
+        li.classList.toggle('completed');
+      });
+
+     
+      const delBtn = document.createElement('button');
+      delBtn.innerText = "X";
+      delBtn.className = "delete";
+
+      delBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        li.remove();
+      });
+
+      li.appendChild(delBtn);
+      taskList.appendChild(li);
+
+      input.value = "";
+    });
+  </script>
+
+  </body>
+</html>
